@@ -29,6 +29,7 @@ flowchart LR
 | **BondingCurve** | Holds every bonding launch's supply and quote until graduation. Buys, sells and quotes |
 | **ProtocolLPLocker** | Owns every launch's LP position, forever. Its collector can collect the pool fee to its fee recipient |
 | **VestingVault** | Creator token locks: write-once, releasable only at expiry, only to the beneficiary |
+| **TokenLocker** *(pending deployment, not live)* | Standalone locks and linear vesting for any ERC-20: ownerless, no fees, one clone per lock. See [token locks](../concepts/token-locks.md#the-locker-pending-deployment) |
 | **SocialFeeVault** | Fees owed to GitHub accounts, paid out on claims authorized after a GitHub sign-in |
 | **ProtocolFeeVault** | Receives the protocol's 0.4% and can forward it only to the protocol treasury |
 

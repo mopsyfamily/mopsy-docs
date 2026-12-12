@@ -17,6 +17,9 @@ CI checks every address on this page against the chain.
 
 The first launch is in block 19,216,147.
 
+**Pending deployment, not live:** TokenLocker, the standalone [token locker](../concepts/token-locks.md#the-locker-pending-deployment),
+has no address yet. It will be listed here once it is deployed.
+
 ## Roles
 
 | Role | Address |

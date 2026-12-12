@@ -33,6 +33,37 @@ There is no lock without a creator buy, no lock over 100% of it, and no duration
 - **On chain:** `getLaunch(id)` gives `lockedTokens`, `lockScheduleId` and `lockUntil`. `VestingVault.getSchedule(id)`
   and `releasable(id)` give the lock itself. The `InitialBuy` and `ScheduleCreated` events record both.
 
+## The Locker (pending deployment)
+
+> **Not live.** TokenLocker is built and tested on a fork of Elysium mainnet but is **not deployed**. It has no
+> address yet, and mopsy.family can't create these locks until it is. Everything above, the launch-time lock in
+> VestingVault, is live and unchanged.
+
+TokenLocker is a separate, standalone contract for locking tokens outside a launch:
+
+- **Any ERC-20,** MOPSY launch tokens included, before or after a launch, by anyone holding it.
+- **Token lock or linear vesting.** A token lock releases everything at its unlock date. Linear vesting releases
+  gradually from start to end, with an optional cliff before which nothing is claimable.
+- **Any beneficiary.** The creator picks who can claim, and it can't be changed afterwards.
+- **Up to 1,460 days.** No lock or vesting may end more than 4 years after it is created.
+- **One contract per lock.** Each lock is its own minimal-proxy clone (EIP-1167), so locks never share a balance.
+- **Ownerless and free.** No owner, admin, setter or fee: only network gas. Nobody, MOPSY included, can withdraw a
+  lock early, shorten it or redirect it.
+- **Principal leaves only by claim.** The locked token moves out only through the beneficiary's `claim()`, and only
+  what has vested.
+- **Rewards and stray tokens go to the beneficiary.** A locked MOPSY token keeps earning WHYPE holder rewards;
+  `claimRewards()` collects them for the beneficiary. `sweep(asset)` forwards any other token sent to the lock.
+  Neither can touch the locked token.
+- **Fee-on-transfer tokens** are recorded at the amount that actually arrives. **Rebasing tokens** vest whatever the
+  lock holds: if the balance rebases, the total changes with it.
+
+### Lock in the launch transaction
+
+A wallet that can batch calls (EIP-5792 or EIP-7702) can launch and lock in one step: `launch` on the factory, then
+`approve` the token address the launch will create, then `lockTokens` on the locker. The token address is predictable
+because the factory deploys each token at its next contract address. If another launch lands first, the prediction
+is wrong and the whole batch reverts, so nothing is half done. The launch's own lock option keeps using VestingVault.
+
 ## See also
 
 - [Launch a token](../creators/launch-a-token.md)
