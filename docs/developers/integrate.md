@@ -18,7 +18,7 @@ Everything about a MOPSY launch is on chain and readable without an API key. Pic
 | Where does it trade, and how far along is it? | `BondingCurve.saleOf(token)`: state 1 curve, 2 graduation pending, 3 graduated; progress `(t0 − t) / (t0 − tGrad)` |
 | What would a trade return? | `BondingCurve.quoteBuy` / `quoteSell` on the curve; Uniswap's V4Quoter for the pool |
 | What can this wallet unlock? | `VestingVault.releasable(id)` for each of its `ScheduleCreated` events |
-| Standalone locks? | TokenLocker is pending deployment and not live yet. Once it is: `locksOfBeneficiary(wallet)`, `getLock(id)`, and `claimable()` on each lock |
+| Standalone locks? | `TokenLocker.locksOfBeneficiary(wallet)` or `locksOfToken(token)`, `getLock(id)`, and `claimable()` on each lock |
 
 ## A first script
 

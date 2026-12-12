@@ -79,7 +79,7 @@ test("WHYPE is an accepted quote asset", async () => {
 
 test("every MOPSY contract exists from the block the addresses page gives, and not before", async () => {
   const rows = [...addressesPage.matchAll(/\| (\w+) \| \[`(0x[0-9a-fA-F]{40})`\][^|]*\| ([\d,]+) \|/g)];
-  assert.equal(rows.length, 7);
+  assert.equal(rows.length, 9);
   for (const [, name, address, block] of rows) {
     const n = BigInt(block.replaceAll(",", ""));
     assert.notEqual(await rpc("eth_getCode", [address, `0x${n.toString(16)}`]), "0x", `${name} at ${n}`);

@@ -14,11 +14,13 @@ CI checks every address on this page against the chain.
 | VestingVault | [`0x8B13421b6312C43Ba018fddFc3f0e779CA5Fc751`](https://elysium.kinetiq.xyz/address/0x8B13421b6312C43Ba018fddFc3f0e779CA5Fc751) | 18,384,266 |
 | SocialFeeVault | [`0x501DF02868F7264c6f7Bd15c3BDBdd3ed64dB7F7`](https://elysium.kinetiq.xyz/address/0x501DF02868F7264c6f7Bd15c3BDBdd3ed64dB7F7) | 18,384,255 |
 | ProtocolFeeVault | [`0x2c354090d175b35871d32545E629306D95240E7b`](https://elysium.kinetiq.xyz/address/0x2c354090d175b35871d32545E629306D95240E7b) | 15,923,179 |
+| TokenLocker | [`0x4189914ddb43e4C8377742aBF400ff7F2818C321`](https://elysium.kinetiq.xyz/address/0x4189914ddb43e4C8377742aBF400ff7F2818C321) | 23,535,503 |
+| TokenLock | [`0xBfCF095aad821AFdD390a245e1da07a6E034211C`](https://elysium.kinetiq.xyz/address/0xBfCF095aad821AFdD390a245e1da07a6E034211C) | 23,535,503 |
 
 The first launch is in block 19,216,147.
 
-**Pending deployment, not live:** TokenLocker, the standalone [token locker](../concepts/token-locks.md#the-locker-pending-deployment),
-has no address yet. It will be listed here once it is deployed.
+TokenLocker is the standalone [token locker](../concepts/token-locks.md#the-locker). TokenLock is the implementation
+every lock is a clone of; each lock's own address comes from its `LockCreated` event.
 
 ## Roles
 

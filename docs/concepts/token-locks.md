@@ -33,20 +33,18 @@ There is no lock without a creator buy, no lock over 100% of it, and no duration
 - **On chain:** `getLaunch(id)` gives `lockedTokens`, `lockScheduleId` and `lockUntil`. `VestingVault.getSchedule(id)`
   and `releasable(id)` give the lock itself. The `InitialBuy` and `ScheduleCreated` events record both.
 
-## The Locker (pending deployment)
+## The Locker
 
-> **Not live.** TokenLocker is built and tested on a fork of Elysium mainnet but is **not deployed**. It has no
-> address yet, and mopsy.family can't create these locks until it is. Everything above, the launch-time lock in
-> VestingVault, is live and unchanged.
-
-TokenLocker is a separate, standalone contract for locking tokens outside a launch:
+TokenLocker [`0x4189914ddb43e4C8377742aBF400ff7F2818C321`](https://elysium.kinetiq.xyz/address/0x4189914ddb43e4C8377742aBF400ff7F2818C321) is a separate, standalone contract for locking tokens
+outside a launch. The launch-time lock above keeps using VestingVault.
 
 - **Any ERC-20,** MOPSY launch tokens included, before or after a launch, by anyone holding it.
 - **Token lock or linear vesting.** A token lock releases everything at its unlock date. Linear vesting releases
   gradually from start to end, with an optional cliff before which nothing is claimable.
 - **Any beneficiary.** The creator picks who can claim, and it can't be changed afterwards.
 - **Up to 1,460 days.** No lock or vesting may end more than 4 years after it is created.
-- **One contract per lock.** Each lock is its own minimal-proxy clone (EIP-1167), so locks never share a balance.
+- **One contract per lock.** Each lock is its own minimal-proxy clone (EIP-1167) of TokenLock
+  [`0xBfCF095aad821AFdD390a245e1da07a6E034211C`](https://elysium.kinetiq.xyz/address/0xBfCF095aad821AFdD390a245e1da07a6E034211C), so locks never share a balance.
 - **Ownerless and free.** No owner, admin, setter or fee: only network gas. Nobody, MOPSY included, can withdraw a
   lock early, shorten it or redirect it.
 - **Principal leaves only by claim.** The locked token moves out only through the beneficiary's `claim()`, and only
