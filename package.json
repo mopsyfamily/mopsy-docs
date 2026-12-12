@@ -1,0 +1,14 @@
+{
+  "name": "mopsy-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Documentation for MOPSY, the token launchpad on Elysium, with its facts checked against mainnet.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/docs.test.mjs",
+    "test:facts": "node --test --test-concurrency=1 test/facts.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
