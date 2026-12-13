@@ -33,6 +33,8 @@ flowchart LR
 | **SocialFeeVault** | Fees owed to GitHub accounts, paid out on claims authorized after a GitHub sign-in |
 | **ProtocolFeeVault** | Receives the protocol's 0.4% and can forward it only to the protocol treasury |
 
+MOPSY V3, a separate factory and hook for TOKEN/MOPSY pools, is not deployed yet. See [MOPSY pairs](../concepts/mopsy-pairs.md).
+
 MOPSY builds on Uniswap v4 as deployed on Elysium: PoolManager, PositionManager, Universal Router, V4Quoter and
 Permit2. Every pool has the key `(token, WHYPE, fee 10000, tickSpacing 200, hooks = FairLaunchHook)`.
 

@@ -22,6 +22,10 @@ The first launch is in block 19,216,147.
 TokenLocker is the standalone [token locker](../concepts/token-locks.md#the-locker). TokenLock is the implementation
 every lock is a clone of; each lock's own address comes from its `LockCreated` event.
 
+## MOPSY V3
+
+Not deployed. [MOPSY pairs](../concepts/mopsy-pairs.md) have no addresses yet; they will be listed here once deployed.
+
 ## Roles
 
 | Role | Address |

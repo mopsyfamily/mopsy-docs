@@ -40,6 +40,7 @@ trading, fees, liquidity, locks, holder rewards and the contracts behind them.
 | [Creator buy and token locks](docs/concepts/token-locks.md) | Buying at launch, the 10% cap, locks from 1 day to 4 years |
 | [Holder rewards](docs/concepts/holder-rewards.md) | WHYPE streamed to holders, who is eligible, claiming |
 | [Social fee recipients](docs/concepts/social-fees.md) | Paying fees to a GitHub account, and how it claims them |
+| [MOPSY pairs (V3)](docs/concepts/mopsy-pairs.md) | TOKEN/MOPSY launches: not deployed yet. Design, fees and risks |
 
 ## Developers
 
