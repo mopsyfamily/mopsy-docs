@@ -72,3 +72,4 @@ transaction and must validate them, since a creator can write anything. The form
 
 - [Fees](fees.md), [Liquidity](liquidity.md), [Token locks](token-locks.md)
 - [Launch a token](../creators/launch-a-token.md), the creator's walkthrough
+- [MOPSY pairs](mopsy-pairs.md), TOKEN/MOPSY launches (V3, not deployed yet)

@@ -52,6 +52,25 @@ test("the pool cost table is 1 − (1 − tier)(1 − 1%)", () => {
   }
 });
 
+test("MOPSY pairs (V3) are documented as not deployed, with no V3 address anywhere", () => {
+  const page = read(join(root, "docs/concepts/mopsy-pairs.md"));
+  assert.match(page, /\*\*Not deployed yet\.\*\*/);
+  assert.doesNotMatch(page, /0x[0-9a-fA-F]{4,}/);
+  const v3 = read(join(root, "docs/developers/addresses.md")).split("## MOPSY V3")[1].split("\n## ")[0];
+  assert.match(v3, /^\s*Not deployed\./);
+  assert.doesNotMatch(v3, /0x[0-9a-fA-F]{4,}/);
+});
+
+test("V3 bonding figures follow from the curve: 10M MOPSY start, ~166.7M graduation, ~32.8M raised", () => {
+  // Quote raised = q0·(√m − 1) with q0 = start·t0/S = start·m/(m−1).
+  const m = 50_000 / 3_000, start = 10e6;
+  const raised = ((start * m) / (m - 1)) * (Math.sqrt(m) - 1);
+  assert.equal((raised / 1e6).toFixed(1), "32.8");
+  assert.equal(((start * m) / 1e6).toFixed(1), "166.7");
+  const page = read(join(root, "docs/concepts/mopsy-pairs.md"));
+  for (const s of ["10M MOPSY", "166.7M MOPSY", "32.8M MOPSY"]) assert.ok(page.includes(s), s);
+});
+
 test("no leftovers", () => {
   for (const f of docs) assert.doesNotMatch(read(f), /\b(TODO|TBD|lorem ipsum)\b/i, relative(root, f));
 });
